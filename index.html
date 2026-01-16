@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Vector Generator - Create SVG Vectors with AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Generate clean, scalable SVG vectors from simple text prompts. Perfect for logos, icons, and illustrations.">
+  
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0f172a, #020617);
+      min-height: 100vh;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(90deg, #6366f1, #8b5cf6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(99, 102, 241, 0.2);
+    }
+    
+    .floating {
+      animation: floating 3s ease-in-out infinite;
+    }
+    
+    @keyframes floating {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0px); }
+    }
+    
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(99, 102, 241, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.5s ease-in;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: #4f46e5;
+      border-radius: 4px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6366f1;
+    }
+  </style>
+</head>
+
+<body class="text-white font-sans">
+
+<!-- Navbar -->
+<header class="flex items-center justify-between px-4 sm:px-8 py-4 border-b border-white/10 sticky top-0 bg-gray-900/80 backdrop-blur-md z-50">
+  <div class="flex items-center space-x-2">
+    <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+      <i class="fas fa-vector-square text-sm"></i>
+    </div>
+    <h1 class="text-xl font-bold tracking-wide">Vector<span class="gradient-text">AI</span></h1>
+  </div>
+  
+  <nav class="hidden md:flex space-x-8 text-sm text-gray-300">
+    <a href="#" class="hover:text-white transition-colors"><i class="fas fa-home mr-2"></i>Home</a>
+    <a href="#" class="hover:text-white transition-colors"><i class="fas fa-bolt mr-2"></i>Examples</a>
+    <a href="#" class="hover:text-white transition-colors"><i class="fas fa-book mr-2"></i>Docs</a>
+    <a href="#" class="hover:text-white transition-colors"><i class="fas fa-dollar-sign mr-2"></i>Pricing</a>
+  </nav>
+  
+  <div class="flex items-center space-x-4">
+    <button class="hidden md:inline bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors">
+      <i class="fas fa-user mr-2"></i>Login
+    </button>
+    <button class="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg transition-colors font-medium pulse">
+      <i class="fas fa-rocket mr-2"></i>Try Free
+    </button>
+  </div>
+</header>
+
+<!-- Hero Section -->
+<main class="px-4 sm:px-6 py-8">
+  <section class="text-center max-w-4xl mx-auto py-12">
+    <div class="inline-block px-4 py-2 rounded-full bg-indigo-900/30 text-indigo-300 text-sm font-medium mb-6 border border-indigo-700/30">
+      <i class="fas fa-magic mr-2"></i>AI-Powered Vector Generation
+    </div>
+    
+    <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+      Generate <span class="gradient-text">SVG Vectors</span><br>
+      From Text Prompts
+    </h1>
+    
+    <p class="text-gray-400 text-lg max-w-2xl mx-auto mb-10">
+      Create clean, scalable SVG vectors for logos, icons, and illustrations using our advanced AI. No design skills required.
+    </p>
+    
+    <!-- Stats -->
+    <div class="flex flex-wrap justify-center gap-6 mb-12">
+      <div class="text-center">
+        <div class="text-2xl font-bold gradient-text">10K+</div>
+        <div class="text-gray-400 text-sm">Vectors Generated</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold gradient-text">100+</div>
+        <div class="text-gray-400 text-sm">Style Options</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold gradient-text">24/7</div>
+        <div class="text-gray-400 text-sm">AI Availability</div>
+      </div>
+      <div class="text-center">
+        <div class="text-2xl font-bold gradient-text">99%</div>
+        <div class="text-gray-400 text-sm">Satisfaction Rate</div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Generator Section -->
+  <section class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <!-- Left Panel: Generator Controls -->
+      <div class="lg:col-span-2">
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 shadow-xl border border-white/10 card-hover">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="text-xl font-bold">AI Vector Generator</h2>
+            <div class="flex items-center text-sm text-green-400">
+              <i class="fas fa-circle mr-2 text-xs"></i>
+              <span>AI Online</span>
+            </div>
+          </div>
+          
+          <div class="mb-6">
+            <label class="block text-sm font-medium mb-3">Describe your vector idea</label>
+            <div class="relative">
+              <textarea
+                id="prompt"
+                placeholder="E.g., 'A minimalist lion logo with geometric shapes, flat design style, suitable for a tech company logo'"
+                class="w-full h-36 p-4 rounded-xl bg-black/40 border border-white/10 focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+              ></textarea>
+              <div class="absolute bottom-3 right-3 text-gray-500 text-sm">
+                <span id="charCount">0</span>/300
+              </div>
+            </div>
+          </div>
+          
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <div>
+              <label class="block text-sm font-medium mb-2">Style</label>
+              <select
+                id="style"
+                class="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option>Flat Design</option>
+                <option>Line Art</option>
+                <option>Minimalist</option>
+                <option>Isometric</option>
+                <option>Geometric</option>
+                <option>Hand Drawn</option>
+                <option>Vintage</option>
+                <option>Futuristic</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-2">Color Theme</label>
+              <select
+                id="color"
+                class="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option>Vibrant</option>
+                <option>Pastel</option>
+                <option>Monochrome</option>
+                <option>Dark Mode</option>
+                <option>Warm Colors</option>
+                <option>Cool Colors</option>
+              </select>
+            </div>
+            
+            <div>
+              <label class="block text-sm font-medium mb-2">Complexity</label>
+              <select
+                id="complexity"
+                class="w-full bg-black/40 border border-white/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              >
+                <option>Simple</option>
+                <option>Medium</option>
+                <option>Detailed</option>
+                <option>Very Detailed</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="flex flex-wrap justify-between items-center">
+            <div class="flex space-x-4">
+              <button id="randomPrompt" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors">
+                <i class="fas fa-dice mr-2"></i>Random Prompt
+              </button>
+              <button id="clearPrompt" class="text-sm bg-white/10 hover:bg-white/20 px-4 py-2 rounded-lg transition-colors">
+                <i class="fas fa-eraser mr-2"></i>Clear
+              </button>
+            </div>
+            
+            <button
+              onclick="generateVector()"
+              id="generateBtn"
+              class="bg-indigo-600 hover:bg-indigo-700 px-8 py-3 rounded-lg font-semibold transition-all flex items-center"
+            >
+              <i class="fas fa-bolt mr-2"></i>
+              Generate Vector
+            </button>
+          </div>
+        </div>
+        
+        <!-- Quick Prompts -->
+        <div class="mt-6">
+          <h3 class="text-lg font-medium mb-4">Try these quick prompts:</h3>
+          <div class="flex flex-wrap gap-3">
+            <button class="quick-prompt bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg text-sm transition-colors" data-prompt="A simple home icon, flat design">Home Icon</button>
+            <button class="quick-prompt bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg text-sm transition-colors" data-prompt="A futuristic rocket, isometric style">Rocket Icon</button>
+            <button class="quick-prompt bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg text-sm transition-colors" data-prompt="A cute cat silhouette, minimalist">Cat Silhouette</button>
+            <button class="quick-prompt bg-white/5 hover:bg-white/10 px-4 py-2 rounded-lg text-sm transition-colors" data-prompt="A geometric tree, abstract style">Geometric Tree</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Panel: Preview & History -->
+      <div class="space-y-8">
+        <!-- Preview Card -->
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 shadow-xl border border-white/10 h-full">
+          <h2 class="text-xl font-bold mb-6">Vector Preview</h2>
+          
+          <div
+            id="result"
+            class="bg-gradient-to-br from-gray-800 to-gray-900 rounded-xl p-4 min-h-[300px] flex flex-col items-center justify-center text-gray-500 border-2 border-dashed border-gray-700"
+          >
+            <div class="text-center">
+              <div class="w-20 h-20 mx-auto mb-4 rounded-full bg-gradient-to-r from-indigo-900/30 to-purple-900/30 flex items-center justify-center">
+                <i class="fas fa-vector-square text-3xl text-indigo-500"></i>
+              </div>
+              <p class="text-gray-400">Your generated SVG will appear here</p>
+              <p class="text-gray-500 text-sm mt-2">Enter a prompt and click "Generate Vector"</p>
+            </div>
+          </div>
+          
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <button
+              onclick="downloadSVG()"
+              class="hidden bg-emerald-600 hover:bg-emerald-700 px-4 py-3 rounded-lg font-medium transition-colors flex items-center justify-center"
+              id="downloadBtn"
+            >
+              <i class="fas fa-download mr-2"></i>
+              Download SVG
+            </button>
+            <button
+              onclick="copySVG()"
+              class="hidden bg-indigo-600 hover:bg-indigo-700 px-4 py-3 rounded-lg font-medium transition-colors flex items-center justify-center"
+              id="copyBtn"
+            >
+              <i class="fas fa-copy mr-2"></i>
+              Copy Code
+            </button>
+          </div>
+        </div>
+        
+        <!-- Generation History -->
+        <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 shadow-xl border border-white/10">
+          <h2 class="text-xl font-bold mb-4">Recent Generations</h2>
+          <div class="space-y-4">
+            <div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg">
+              <div class="w-12 h-12 rounded bg-gradient-to-r from-cyan-900/30 to-blue-900/30 flex items-center justify-center">
+                <i class="fas fa-leaf text-cyan-400"></i>
+              </div>
+              <div class="flex-1">
+                <div class="font-medium text-sm">Nature Logo</div>
+                <div class="text-gray-500 text-xs">Flat Design • 2 min ago</div>
+              </div>
+            </div>
+            
+            <div class="flex items-center space-x-3 p-3 bg-white/5 rounded-lg">
+              <div class="w-12 h-12 rounded bg-gradient-to-r from-purple-900/30 to-pink-900/30 flex items-center justify-center">
+                <i class="fas fa-rocket text-purple-400"></i>
+              </div>
+              <div class="flex-1">
+                <div class="font-medium text-sm">Space Rocket</div>
+                <div class="text-gray-500 text-xs">Isometric • 5 min ago</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Features Section -->
+  <section class="max-w-6xl mx-auto mt-16">
+    <h2 class="text-3xl font-bold text-center mb-12">Why Choose VectorAI?</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-white/10 card-hover">
+        <div class="w-14 h-14 rounded-lg bg-gradient-to-r from-indigo-600 to-purple-600 flex items-center justify-center mb-6">
+          <i class="fas fa-bolt text-xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4">Lightning Fast</h3>
+        <p class="text-gray-400">Generate vectors in seconds with our optimized AI models. No waiting, just instant results.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-white/10 card-hover">
+        <div class="w-14 h-14 rounded-lg bg-gradient-to-r from-cyan-600 to-blue-600 flex items-center justify-center mb-6">
+          <i class="fas fa-expand-arrows-alt text-xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4">Infinitely Scalable</h3>
+        <p class="text-gray-400">SVG vectors maintain perfect quality at any size. Perfect for logos, banners, and print materials.</p>
+      </div>
+      
+      <div class="bg-gradient-to-br from-gray-900 to-gray-800 rounded-2xl p-6 border border-white/10 card-hover">
+        <div class="w-14 h-14 rounded-lg bg-gradient-to-r from-emerald-600 to-green-600 flex items-center justify-center mb-6">
+          <i class="fas fa-palette text-xl"></i>
+        </div>
+        <h3 class="text-xl font-bold mb-4">Multiple Styles</h3>
+        <p class="text-gray-400">Choose from various design styles, color themes, and complexity levels to match your needs.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="border-t border-white/10 mt-16 py-8 px-4">
+  <div class="max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div>
+        <div class="flex items-center space-x-2 mb-4">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+            <i class="fas fa-vector-square text-sm"></i>
+          </div>
+          <h1 class="text-xl font-bold">Vector<span class="gradient-text">AI</span></h1>
+        </div>
+        <p class="text-gray-400 text-sm">Generate beautiful SVG vectors with the power of AI.</p>
+      </div>
+      
+      <div>
+        <h3 class="font-bold mb-4">Product</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">Features</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">API</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Documentation</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="font-bold mb-4">Company</h3>
+        <ul class="space-y-2 text-gray-400 text-sm">
+          <li><a href="#" class="hover:text-white transition-colors">About</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Careers</a></li>
+          <li><a href="#" class="hover:text-white transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div>
+        <h3 class="font-bold mb-4">Connect</h3>
+        <div class="flex space-x-4">
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+            <i class="fab fa-twitter"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+            <i class="fab fa-discord"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+            <i class="fab fa-github"></i>
+          </a>
+          <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-indigo-600 transition-colors">
+            <i class="fab fa-linkedin-in"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="border-t border-white/10 mt-8 pt-8 text-center text-gray-400 text-sm">
+      <p>&copy; 2026 VectorAI. All rights reserved. | <a href="#" class="hover:text-white transition-colors">Privacy Policy</a> | <a href="#" class="hover:text-white transition-colors">Terms of Service</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-4 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-xl border border-white/10 transform translate-y-10 opacity-0 transition-all duration-300 z-50">
+  <div class="flex items-center">
+    <i class="fas fa-check-circle text-green-400 mr-3"></i>
+    <span id="toastMessage">SVG copied to clipboard!</span>
+  </div>
+</div>
+
+<script>
+  // Store generated SVG
+  window.generatedSVG = null;
+  
+  // Initialize character counter
+  document.getElementById('prompt').addEventListener('input', function() {
+    const charCount = this.value.length;
+    document.getElementById('charCount').textContent = charCount;
+    
+    // Limit to 300 characters
+    if (charCount > 300) {
+      this.value = this.value.substring(0, 300);
+      document.getElementById('charCount').textContent = 300;
+    }
+  });
+  
+  // Quick prompt buttons
+  document.querySelectorAll('.quick-prompt').forEach(button => {
+    button.addEventListener('click', function() {
+      const prompt = this.getAttribute('data-prompt');
+      document.getElementById('prompt').value = prompt;
+      document.getElementById('charCount').textContent = prompt.length;
+    });
+  });
+  
+  // Random prompt generator
+  document.getElementById('randomPrompt').addEventListener('click', function() {
+    const prompts = [
+      "A geometric fox logo for a tech startup",
+      "Minimalist mountain landscape with a sunset",
+      "Abstract waves pattern in blue gradient",
+      "Isometric city skyline with tiny buildings",
+      "Line art of a phoenix rising from ashes",
+      "Flat design of a coffee cup with steam",
+      "Cyberpunk inspired skull with circuit patterns",
+      "Vintage compass rose for a travel blog"
+    ];
+    
+    const randomPrompt = prompts[Math.floor(Math.random() * prompts.length)];
+    document.getElementById('prompt').value = randomPrompt;
+    document.getElementById('charCount').textContent = randomPrompt.length;
+  });
+  
+  // Clear prompt button
+  document.getElementById('clearPrompt').addEventListener('click', function() {
+    document.getElementById('prompt').value = '';
+    document.getElementById('charCount').textContent = 0;
+  });
+  
+  // Show toast notification
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toastMessage');
+    
+    toastMessage.textContent = message;
+    toast.style.transform = 'translateY(0)';
+    toast.style.opacity = '1';
+    
+    setTimeout(() => {
+      toast.style.transform = 'translateY(10px)';
+      toast.style.opacity = '0';
+    }, 3000);
+  }
+  
+  // Generate vector function
+  function generateVector() {
+    const prompt = document.getElementById("prompt").value;
+    const style = document.getElementById("style").value;
+    const color = document.getElementById("color").value;
+    const complexity = document.getElementById("complexity").value;
+    const result = document.getElementById("result");
+    const generateBtn = document.getElementById("generateBtn");
+    
+    if (!prompt.trim()) {
+      showToast("Please enter a prompt to generate a vector");
+      return;
+    }
+    
+    // Update button to show loading state
+    generateBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Generating...';
+    generateBtn.disabled = true;
+    
+    result.innerHTML = `
+      <div class="text-center fade-in">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-gradient-to-r from-indigo-900/30 to-purple-900/30 flex items-center justify-center">
+          <div class="animate-spin h-12 w-12 border-4 border-indigo-500 border-t-transparent rounded-full"></div>
+        </div>
+        <h3 class="text-lg font-medium mb-2">AI is creating your vector</h3>
+        <p class="text-gray-500 text-sm">"${prompt.substring(0, 50)}${prompt.length > 50 ? '...' : ''}"</p>
+        <div class="mt-4 text-gray-400 text-sm">
+          <div class="flex items-center justify-center space-x-4">
+            <div class="flex items-center">
+              <i class="fas fa-palette mr-2"></i>
+              <span>${style}</span>
+            </div>
+            <div class="flex items-center">
+              <i class="fas fa-layer-group mr-2"></i>
+              <span>${complexity}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+    
+    // Hide download and copy buttons during generation
+    document.getElementById("downloadBtn").classList.add("hidden");
+    document.getElementById("copyBtn").classList.add("hidden");
+    
+    // Simulate AI generation with different SVGs based on inputs
+    setTimeout(() => {
+      // Generate different SVG based on style
+      let svg = '';
+      
+      // Get color scheme based on selection
+      let primaryColor, secondaryColor;
+      switch(color) {
+        case 'Vibrant': primaryColor = '#6366F1'; secondaryColor = '#8B5CF6'; break;
+        case 'Pastel': primaryColor = '#A78BFA'; secondaryColor = '#F0ABFC'; break;
+        case 'Monochrome': primaryColor = '#6B7280'; secondaryColor = '#9CA3AF'; break;
+        case 'Dark Mode': primaryColor = '#1F2937'; secondaryColor = '#374151'; break;
+        case 'Warm Colors': primaryColor = '#F59E0B'; secondaryColor = '#EF4444'; break;
+        case 'Cool Colors': primaryColor = '#0EA5E9'; secondaryColor = '#10B981'; break;
+        default: primaryColor = '#6366F1'; secondaryColor = '#8B5CF6';
+      }
+      
+      // Different SVG templates based on style
+      if (style.includes('Flat')) {
+        svg = `
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="300" rx="30" fill="${primaryColor}"/>
+  <circle cx="150" cy="120" r="50" fill="white" opacity="0.9"/>
+  <rect x="100" y="180" width="100" height="40" rx="10" fill="white" opacity="0.9"/>
+  <text x="150" y="260" text-anchor="middle" font-size="16" fill="white" font-family="Arial, sans-serif" font-weight="bold">${style}</text>
+</svg>
+        `;
+      } else if (style.includes('Line Art')) {
+        svg = `
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="300" rx="30" fill="${secondaryColor}" opacity="0.1"/>
+  <path d="M100,100 L200,100 L150,200 Z" fill="none" stroke="${primaryColor}" stroke-width="8"/>
+  <circle cx="150" cy="150" r="60" fill="none" stroke="${primaryColor}" stroke-width="8"/>
+  <text x="150" y="260" text-anchor="middle" font-size="16" fill="white" font-family="Arial, sans-serif" font-weight="bold">${style}</text>
+</svg>
+        `;
+      } else if (style.includes('Minimalist')) {
+        svg = `
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="300" rx="30" fill="${primaryColor}" opacity="0.2"/>
+  <circle cx="150" cy="150" r="80" fill="none" stroke="white" stroke-width="4"/>
+  <line x1="150" y1="70" x2="150" y2="230" stroke="white" stroke-width="4"/>
+  <line x1="70" y1="150" x2="230" y2="150" stroke="white" stroke-width="4"/>
+  <text x="150" y="260" text-anchor="middle" font-size="16" fill="white" font-family="Arial, sans-serif" font-weight="bold">${style}</text>
+</svg>
+        `;
+      } else if (style.includes('Isometric')) {
+        svg = `
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="300" rx="30" fill="${secondaryColor}" opacity="0.3"/>
+  <polygon points="120,150 180,120 240,150 180,180" fill="${primaryColor}"/>
+  <polygon points="120,150 180,180 180,240 120,210" fill="${primaryColor}" opacity="0.8"/>
+  <polygon points="180,120 240,150 240,210 180,180" fill="${primaryColor}" opacity="0.6"/>
+  <text x="150" y="260" text-anchor="middle" font-size="16" fill="white" font-family="Arial, sans-serif" font-weight="bold">${style}</text>
+</svg>
+        `;
+      } else {
+        // Default geometric design
+        svg = `
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <rect width="300" height="300" rx="30" fill="${primaryColor}"/>
+  <circle cx="100" cy="120" r="40" fill="white" opacity="0.8"/>
+  <circle cx="200" cy="120" r="40" fill="white" opacity="0.8"/>
+  <rect x="100" y="180" width="100" height="40" rx="8" fill="white" opacity="0.8"/>
+  <text x="150" y="260" text-anchor="middle" font-size="16" fill="white" font-family="Arial, sans-serif" font-weight="bold">${style}</text>
+</svg>
+        `;
+      }
+      
+      result.innerHTML = svg;
+      result.classList.add('fade-in');
+      window.generatedSVG = svg;
+      
+      // Show download and copy buttons
+      document.getElementById("downloadBtn").classList.remove("hidden");
+      document.getElementById("copyBtn").classList.remove("hidden");
+      
+      // Reset button
+      generateBtn.innerHTML = '<i class="fas fa-bolt mr-2"></i> Generate Vector';
+      generateBtn.disabled = false;
+      
+      // Show success toast
+      showToast("Vector generated successfully!");
+      
+    }, 2000); // Simulate 2 second generation time
+  }
+  
+  // Download SVG function
+  function downloadSVG() {
+    if (!window.generatedSVG) {
+      showToast("No vector to download. Generate one first!");
+      return;
+    }
+    
+    const blob = new Blob([window.generatedSVG], { type: "image/svg+xml" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `vectorai-${Date.now()}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    
+    showToast("SVG downloaded successfully!");
+  }
+  
+  // Copy SVG code to clipboard
+  function copySVG() {
+    if (!window.generatedSVG) {
+      showToast("No vector code to copy. Generate one first!");
+      return;
+    }
+    
+    navigator.clipboard.writeText(window.generatedSVG)
+      .then(() => {
+        showToast("SVG code copied to clipboard!");
+      })
+      .catch(err => {
+        console.error('Failed to copy: ', err);
+        showToast("Failed to copy to clipboard");
+      });
+  }
+</script>
+
+</body>
+</html>
